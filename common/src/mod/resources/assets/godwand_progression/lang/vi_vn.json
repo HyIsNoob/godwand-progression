@@ -1,0 +1,16 @@
+{
+  "item.godwand_progression.card": "Thẻ chiêu: %s",
+  "message.godwand_progression.learned": "Bạn đã học %s!",
+  "message.godwand_progression.known": "Bạn đã biết %s rồi",
+  "message.godwand_progression.boss_drop": "%s đã rơi %s!",
+  "tooltip.godwand_progression.tier.start": "Chiêu khởi đầu",
+  "tooltip.godwand_progression.tier.rare": "Hiếm",
+  "tooltip.godwand_progression.tier.epic": "Sử thi",
+  "tooltip.godwand_progression.tier.legendary": "Huyền thoại",
+  "tooltip.godwand_progression.use": "Chuột phải để học chiêu này cho God Wand",
+  "command.godwand_progression.unlocked": "Đã mở %s cho %s người chơi",
+  "command.godwand_progression.locked": "Đã khóa %s cho %s người chơi",
+  "command.godwand_progression.reset": "Đã đặt lại tiến độ chiêu của %s người chơi",
+  "command.godwand_progression.list": "%s đã biết: %s",
+  "command.godwand_progression.unknown": "Không có chiêu: %s"
+}

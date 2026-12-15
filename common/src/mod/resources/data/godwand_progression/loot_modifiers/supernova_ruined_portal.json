@@ -1,0 +1,11 @@
+{
+  "type": "godwand_progression:add_card",
+  "conditions": [],
+  "tables": [
+    "minecraft:chests/ruined_portal"
+  ],
+  "chance": 0.02,
+  "cards": [
+    "supernova"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "type": "godwand_progression:add_card",
+  "conditions": [],
+  "tables": [
+    "*:chests/*"
+  ],
+  "chance": 0.003,
+  "cards": [
+    "supernova",
+    "fuga",
+    "silent_gate",
+    "block_dominion",
+    "sword_rain"
+  ]
+}

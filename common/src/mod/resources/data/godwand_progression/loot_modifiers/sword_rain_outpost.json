@@ -1,0 +1,11 @@
+{
+  "type": "godwand_progression:add_card",
+  "conditions": [],
+  "tables": [
+    "minecraft:chests/pillager_outpost"
+  ],
+  "chance": 0.12,
+  "cards": [
+    "sword_rain"
+  ]
+}

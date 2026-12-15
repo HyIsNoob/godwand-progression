@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "entries": [
+    "godwand_progression:singularity_dungeon",
+    "godwand_progression:singularity_desert_pyramid",
+    "godwand_progression:singularity_jungle_temple",
+    "godwand_progression:earth_drill_mineshaft",
+    "godwand_progression:earth_drill_trial_chambers",
+    "godwand_progression:fuga_fortress",
+    "godwand_progression:fuga_bastion",
+    "godwand_progression:supernova_bastion_treasure",
+    "godwand_progression:supernova_ruined_portal",
+    "godwand_progression:silent_gate_end_city",
+    "godwand_progression:block_dominion_stronghold",
+    "godwand_progression:block_dominion_ancient_city",
+    "godwand_progression:sword_rain_mansion",
+    "godwand_progression:sword_rain_outpost",
+    "godwand_progression:any_chest_rare",
+    "godwand_progression:any_chest_epic"
+  ]
+}

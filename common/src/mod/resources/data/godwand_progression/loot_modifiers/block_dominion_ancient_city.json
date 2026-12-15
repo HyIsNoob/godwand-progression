@@ -1,0 +1,11 @@
+{
+  "type": "godwand_progression:add_card",
+  "conditions": [],
+  "tables": [
+    "minecraft:chests/ancient_city"
+  ],
+  "chance": 0.02,
+  "cards": [
+    "block_dominion"
+  ]
+}

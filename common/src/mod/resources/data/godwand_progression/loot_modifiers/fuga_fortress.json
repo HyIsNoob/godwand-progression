@@ -1,0 +1,11 @@
+{
+  "type": "godwand_progression:add_card",
+  "conditions": [],
+  "tables": [
+    "minecraft:chests/nether_bridge"
+  ],
+  "chance": 0.08,
+  "cards": [
+    "fuga"
+  ]
+}

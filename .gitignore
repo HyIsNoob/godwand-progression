@@ -1,0 +1,7 @@
+.gradle/
+**/build/
+**/runs/
+libs/*.jar
+/.idea/
+/.env
+/release/

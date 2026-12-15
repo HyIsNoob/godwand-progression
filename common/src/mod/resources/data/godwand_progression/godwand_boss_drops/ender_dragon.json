@@ -1,0 +1,10 @@
+{
+  "entities": [
+    "minecraft:ender_dragon"
+  ],
+  "chance": 0.6,
+  "cards": [
+    "purple"
+  ],
+  "requires_advancement": "godwand:root"
+}

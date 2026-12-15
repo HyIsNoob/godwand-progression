@@ -1,0 +1,10 @@
+{
+  "entities": [
+    "minecraft:warden"
+  ],
+  "chance": 0.25,
+  "cards": [
+    "ice_domain"
+  ],
+  "requires_advancement": "godwand:root"
+}

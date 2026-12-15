@@ -1,0 +1,11 @@
+{
+  "entities": [
+    "minecraft:wither"
+  ],
+  "chance": 0.6,
+  "cards": [
+    "atomic",
+    "crimson_shrine"
+  ],
+  "requires_advancement": "godwand:root"
+}

@@ -1,0 +1,16 @@
+{
+  "item.godwand_progression.card": "Skill Card: %s",
+  "message.godwand_progression.learned": "You learned %s!",
+  "message.godwand_progression.known": "You already know %s",
+  "message.godwand_progression.boss_drop": "%s dropped %s!",
+  "tooltip.godwand_progression.tier.start": "Starting skill",
+  "tooltip.godwand_progression.tier.rare": "Rare",
+  "tooltip.godwand_progression.tier.epic": "Epic",
+  "tooltip.godwand_progression.tier.legendary": "Legendary",
+  "tooltip.godwand_progression.use": "Right-click to learn this God Wand skill",
+  "command.godwand_progression.unlocked": "Unlocked %s for %s player(s)",
+  "command.godwand_progression.locked": "Locked %s for %s player(s)",
+  "command.godwand_progression.reset": "Reset skill progress for %s player(s)",
+  "command.godwand_progression.list": "%s knows: %s",
+  "command.godwand_progression.unknown": "Unknown skill: %s"
+}

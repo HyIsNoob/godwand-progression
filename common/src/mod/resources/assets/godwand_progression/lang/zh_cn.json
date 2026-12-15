@@ -1,0 +1,16 @@
+{
+  "item.godwand_progression.card": "技能卡：%s",
+  "message.godwand_progression.learned": "你学会了%s！",
+  "message.godwand_progression.known": "你已经学会了%s",
+  "message.godwand_progression.boss_drop": "%s掉落了%s！",
+  "tooltip.godwand_progression.tier.start": "初始技能",
+  "tooltip.godwand_progression.tier.rare": "稀有",
+  "tooltip.godwand_progression.tier.epic": "史诗",
+  "tooltip.godwand_progression.tier.legendary": "传说",
+  "tooltip.godwand_progression.use": "右键学习这个神杖技能",
+  "command.godwand_progression.unlocked": "已为%2$s名玩家解锁%1$s",
+  "command.godwand_progression.locked": "已为%2$s名玩家锁定%1$s",
+  "command.godwand_progression.reset": "已重置%s名玩家的技能进度",
+  "command.godwand_progression.list": "%s已学会：%s",
+  "command.godwand_progression.unknown": "未知技能：%s"
+}

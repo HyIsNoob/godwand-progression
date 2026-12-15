@@ -1,0 +1,14 @@
+{
+  "type": "godwand_progression:add_card",
+  "conditions": [],
+  "tables": [
+    "minecraft:chests/bastion_*"
+  ],
+  "chance": 0.04,
+  "cards": [
+    "fuga"
+  ],
+  "exclude": [
+    "minecraft:chests/bastion_treasure"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "type": "godwand_progression:add_card",
+  "conditions": [],
+  "tables": [
+    "minecraft:chests/woodland_mansion"
+  ],
+  "chance": 0.1,
+  "cards": [
+    "sword_rain"
+  ]
+}

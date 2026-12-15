@@ -1,0 +1,12 @@
+{
+  "type": "godwand_progression:add_card",
+  "conditions": [],
+  "tables": [
+    "*:chests/*"
+  ],
+  "chance": 0.01,
+  "cards": [
+    "singularity",
+    "earth_drill"
+  ]
+}

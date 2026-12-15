@@ -1,0 +1,11 @@
+{
+  "type": "godwand_progression:add_card",
+  "conditions": [],
+  "tables": [
+    "minecraft:chests/jungle_temple"
+  ],
+  "chance": 0.1,
+  "cards": [
+    "singularity"
+  ]
+}

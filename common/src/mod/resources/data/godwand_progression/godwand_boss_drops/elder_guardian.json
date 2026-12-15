@@ -1,0 +1,10 @@
+{
+  "entities": [
+    "minecraft:elder_guardian"
+  ],
+  "chance": 0.2,
+  "cards": [
+    "ice_domain"
+  ],
+  "requires_advancement": "godwand:root"
+}

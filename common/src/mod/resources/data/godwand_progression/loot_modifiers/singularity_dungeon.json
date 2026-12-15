@@ -1,0 +1,11 @@
+{
+  "type": "godwand_progression:add_card",
+  "conditions": [],
+  "tables": [
+    "minecraft:chests/simple_dungeon"
+  ],
+  "chance": 0.08,
+  "cards": [
+    "singularity"
+  ]
+}

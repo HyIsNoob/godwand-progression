@@ -1,0 +1,11 @@
+{
+  "type": "godwand_progression:add_card",
+  "conditions": [],
+  "tables": [
+    "minecraft:chests/abandoned_mineshaft"
+  ],
+  "chance": 0.03,
+  "cards": [
+    "earth_drill"
+  ]
+}
