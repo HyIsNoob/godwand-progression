@@ -17,7 +17,7 @@ An optional addon for God Wand 1.10.0+ (Forge 1.20.1, NeoForge 1.21.1). With it 
   { "entities": ["minecraft:wither", "#mypack:bosses"], "chance": 0.6, "cards": ["atomic"], "requires_advancement": "godwand:root" }
   ```
   The card goes straight to the player who got the kill.
-- Skill ids: `spatial_path`, `stone_cannon`, `singularity`, `earth_drill`, `supernova`, `fuga`, `silent_gate`, `block_dominion`, `sword_rain`, `atomic`, `purple`, `ice_domain`, `crimson_shrine` (NeoForge only).
+- Skill ids: `spatial_path`, `stone_cannon`, `singularity`, `earth_drill`, `supernova`, `fuga`, `silent_gate`, `block_dominion`, `sword_rain`, `atomic`, `purple`, `ice_domain`, `crimson_shrine`.
 
 ## Build
 

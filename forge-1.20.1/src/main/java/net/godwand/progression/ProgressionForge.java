@@ -36,8 +36,7 @@ public final class ProgressionForge {
 
     static {
         for (Skills.Skill skill : Skills.ALL)
-            if (skill.mode() < 12) // Crimson Shrine only exists on NeoForge
-                Progression.CARDS.put(skill.id(), ITEMS.register("card_" + skill.id(), () -> new SkillCardItem(skill, new Item.Properties())));
+            Progression.CARDS.put(skill.id(), ITEMS.register("card_" + skill.id(), () -> new SkillCardItem(skill, new Item.Properties())));
         LOOT.register("add_card", CardLootModifier.CODEC);
     }
 
