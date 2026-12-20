@@ -14,7 +14,7 @@ The God Wand no longer comes with every skill. You start with two and earn the r
 
 **Servers:** install the addon on the server and on every client, next to God Wand. Each player learns skills separately.
 
-**Known issue:** with God Wand 1.10.5 or older, a harmless "Block Dominion: Not unlocked yet" message can show when you join a world. The next God Wand update removes it.
+**Known issue:** with God Wand 1.10.5 or older, a harmless "Block Dominion: Not unlocked yet" message can show when you join a world. Update to God Wand 1.10.6 or newer to remove it.
 
 <details>
 <summary><b>Spoiler: where every skill card comes from</b></summary>
