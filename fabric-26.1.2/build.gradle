@@ -1,0 +1,15 @@
+plugins { id 'net.fabricmc.fabric-loom' }
+
+ext.mc = '26.1.2'
+ext.modSrc = 'common/src/mod26/java'
+ext.tagSrc = 'common/src/tags-entity/java'
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+base.archivesName = 'godwand-progression-fabric-26.1.2'
+
+dependencies {
+    minecraft "com.mojang:minecraft:26.1.2"
+    implementation "net.fabricmc:fabric-loader:0.19.5"
+    implementation "net.fabricmc.fabric-api:fabric-api:0.155.3+26.1.2"
+}
+
+apply from: rootProject.file('gradle/shared-fabric.gradle')

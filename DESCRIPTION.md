@@ -1,6 +1,6 @@
 # God Wand: Progression
 
-Requires **God Wand 1.10.0** or newer (1.10.6+ recommended). Forge 1.20.1 and NeoForge 1.21.1.
+Requires **God Wand 1.10.0** or newer (1.10.6+ recommended). Forge 1.20.1, NeoForge 1.21.1 / 1.21.11 / 26.1.2 / 26.3, and Fabric 1.20.1 / 1.21.1 / 1.21.11 / 26.1.2 / 26.3 (Fabric needs Fabric API).
 
 The God Wand no longer comes with every skill. You start with two and earn the rest as **Skill Cards**: loot them from structures and take them from bosses. Use a card to learn its skill for good. You keep it through death, on any wand.
 

@@ -1,5 +1,7 @@
 sourceSets.main {
-    java.srcDirs += [rootProject.file('common/src/main/java'), rootProject.file('common/src/mod/java')]
+    java.srcDirs += [rootProject.file('common/src/main/java'), rootProject.file(project.findProperty('modSrc') ?: 'common/src/mod/java')]
+    if (project.name.startsWith('forge') || project.name == 'neoforge-1.21.1') java.srcDir rootProject.file('common/src/persistent/java')
+    if (project.findProperty('tagSrc')) java.srcDir rootProject.file(project.tagSrc)
     resources.srcDir rootProject.file('common/src/mod/resources')
 }
 

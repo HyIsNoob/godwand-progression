@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "godwand_progression",
+  "version": "${version}",
+  "name": "God Wand: Progression",
+  "description": "Start the God Wand with two skills. Loot Skill Cards from structures and bosses to learn the rest.",
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["net.godwand.progression.ProgressionFabric"],
+    "client": ["net.godwand.progression.ProgressionFabricClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.15",
+    "fabric-api": "*",
+    "minecraft": "~${mc}",
+    "godwand": ">=1.10.0"
+  }
+}

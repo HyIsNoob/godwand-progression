@@ -1,0 +1,14 @@
+plugins { id 'net.fabricmc.fabric-loom-remap' }
+
+ext.mc = '1.20.1'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+base.archivesName = 'godwand-progression-fabric-1.20.1'
+
+dependencies {
+    minecraft "com.mojang:minecraft:1.20.1"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:0.15.11"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:0.92.2+1.20.1"
+}
+
+apply from: rootProject.file('gradle/shared-fabric.gradle')

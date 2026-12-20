@@ -1,0 +1,15 @@
+// Fabric targets: shared mod code, the Fabric helpers, no God Wand compile dependency (the gate is reflective).
+sourceSets.main {
+    java.srcDirs += [rootProject.file('common/src/main/java'), rootProject.file('common/src/fabric/java'), rootProject.file(project.findProperty('modSrc') ?: 'common/src/mod/java')]
+    if (project.findProperty('tagSrc')) java.srcDir rootProject.file(project.tagSrc)
+    resources.srcDir rootProject.file('common/src/mod/resources')
+}
+tasks.named('jar', Jar).configure {
+    from(rootProject.file('LICENSE'))
+    exclude 'data/forge/**'
+}
+tasks.named('processResources', ProcessResources).configure {
+    inputs.property 'version', project.version
+    inputs.property 'mc', project.mc
+    filesMatching('fabric.mod.json') { expand(version: project.version, mc: project.mc) }
+}

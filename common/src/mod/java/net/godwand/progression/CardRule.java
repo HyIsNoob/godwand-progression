@@ -3,9 +3,6 @@ package net.godwand.progression;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import it.unimi.dsi.fastutil.objects.ObjectArrayList;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.storage.loot.LootContext;
 
 import java.util.List;
 
@@ -23,12 +20,5 @@ public record CardRule(List<String> tables, List<String> exclude, float chance, 
 
     public static CardRule of(List<String> tables, List<String> exclude, float chance, List<String> cards) {
         return new CardRule(tables, exclude, chance, cards, new TablePattern(tables, exclude));
-    }
-
-    public void apply(ObjectArrayList<ItemStack> loot, LootContext context) {
-        if (cards.isEmpty() || !pattern.matches(String.valueOf(context.getQueriedLootTableId()))) return;
-        if (context.getRandom().nextFloat() >= chance) return;
-        ItemStack card = Progression.randomCard(cards, context.getRandom());
-        if (!card.isEmpty()) loot.add(card);
     }
 }

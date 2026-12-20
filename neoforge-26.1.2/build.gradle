@@ -1,0 +1,18 @@
+plugins { id 'net.neoforged.moddev' }
+
+ext.modSrc = 'common/src/mod26/java'
+ext.tagSrc = 'common/src/tags-entity/java'
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+base.archivesName = 'godwand-progression-neoforge-26.1.2'
+
+neoForge {
+    enable {
+        version = '26.1.2.125'
+        disableRecompilation = true
+    }
+}
+
+apply from: rootProject.file('gradle/shared-mod.gradle')
+
+// NeoForge 26.x loads every file in loot_modifiers/ by itself; the old list file would be read as a broken modifier.
+tasks.named('processResources', ProcessResources).configure { exclude 'data/forge/**', 'data/neoforge/**' }

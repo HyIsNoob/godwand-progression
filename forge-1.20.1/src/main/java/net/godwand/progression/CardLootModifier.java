@@ -24,7 +24,10 @@ public final class CardLootModifier extends LootModifier {
 
     @Override
     protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> loot, LootContext context) {
-        rule.apply(loot, context);
+        if (rule.cards().isEmpty() || !rule.pattern().matches(String.valueOf(context.getQueriedLootTableId()))) return loot;
+        if (context.getRandom().nextFloat() >= rule.chance()) return loot;
+        ItemStack card = Progression.randomCard(rule.cards(), context.getRandom());
+        if (!card.isEmpty()) loot.add(card);
         return loot;
     }
 

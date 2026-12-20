@@ -49,6 +49,7 @@ public final class ProgressionForge {
         });
         ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, SPEC, "godwand_progression-server.toml");
         Progression.startingSkills = START::get;
+        Progression.store = new PersistentStore();
         Progression.hasAdvancement = (player, id) -> {
             Advancement advancement = player.server.getAdvancements().getAdvancement(id);
             return advancement != null && player.getAdvancements().getOrStartProgress(advancement).isDone();

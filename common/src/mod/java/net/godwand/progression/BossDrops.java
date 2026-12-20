@@ -26,7 +26,7 @@ import java.util.Map;
  * data/&lt;ns&gt;/godwand_boss_drops/*.json: which bosses give which cards. Entities are ids or #tags,
  * so a modpack can point any modded boss at any card. The card goes straight to the killer.
  */
-public final class BossDrops extends SimpleJsonResourceReloadListener {
+public class BossDrops extends SimpleJsonResourceReloadListener {
     record Drop(List<String> entities, float chance, List<String> cards, ResourceLocation advancement) {}
 
     private static volatile List<Drop> drops = List.of();

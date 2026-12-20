@@ -47,6 +47,7 @@ public final class ProgressionNeoForge {
         });
         container.registerConfig(ModConfig.Type.SERVER, SPEC);
         Progression.startingSkills = START::get;
+        Progression.store = new PersistentStore();
         Progression.hasAdvancement = (player, id) -> {
             AdvancementHolder advancement = player.server.getAdvancements().get(id);
             return advancement != null && player.getAdvancements().getOrStartProgress(advancement).isDone();
