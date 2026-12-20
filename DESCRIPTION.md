@@ -1,6 +1,6 @@
 # God Wand: Progression
 
-Requires **God Wand 1.10.0** or newer. Forge 1.20.1 and NeoForge 1.21.1.
+Requires **God Wand 1.10.0** or newer (1.10.6+ recommended). Forge 1.20.1 and NeoForge 1.21.1.
 
 The God Wand no longer comes with every skill. You start with two and earn the rest as **Skill Cards**: loot them from structures and take them from bosses. Use a card to learn its skill for good. You keep it through death, on any wand.
 
@@ -14,10 +14,7 @@ The God Wand no longer comes with every skill. You start with two and earn the r
 
 **Servers:** install the addon on the server and on every client, next to God Wand. Each player learns skills separately.
 
-**Known issue:** with God Wand 1.10.5 or older, a harmless "Block Dominion: Not unlocked yet" message can show when you join a world. Update to God Wand 1.10.6 or newer to remove it.
-
-<details>
-<summary><b>Spoiler: where every skill card comes from</b></summary>
+## Where every skill card comes from (spoilers)
 
 **Starting skills** (unlocked when you first hold the wand)
 - Spatial Path
@@ -62,10 +59,7 @@ The God Wand no longer comes with every skill. You start with two and earn the r
 
 Duplicate cards are normal. Trade them with friends.
 
-</details>
-
-<details>
-<summary><b>For modpack makers</b></summary>
+## For modpack makers
 
 - **Chest loot:** Global Loot Modifiers in `data/godwand_progression/loot_modifiers/` (type `godwand_progression:add_card`). It works with any loot table id, so it covers modded structures and Lootr.
 - **Boss drops:** `data/<namespace>/godwand_boss_drops/*.json`. Each file maps an entity id or entity tag to cards and chances. Example: make a modded boss drop Purple.
@@ -73,4 +67,3 @@ Duplicate cards are normal. Trade them with friends.
 - **Admin commands** (op level 2): `/godwand_progress unlock|lock <players> <skill>`, `/godwand_progress reset <players>`, `/godwand_progress list <players>`.
 - **Skill ids:** `spatial_path`, `stone_cannon`, `singularity`, `earth_drill`, `supernova`, `fuga`, `silent_gate`, `block_dominion`, `sword_rain`, `atomic`, `purple`, `ice_domain`, `crimson_shrine`.
 
-</details>
