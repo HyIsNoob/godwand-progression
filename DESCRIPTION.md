@@ -10,6 +10,12 @@ The God Wand no longer comes with every skill. You start with two and earn the r
 - Works with structures from other mods and with Lootr. Modpacks can make any modded boss drop any card.
 - Without this addon, the God Wand has every skill unlocked, as before.
 
+**How to use a card:** hold it and right-click. The skill unlocks right away on every God Wand you hold. A card you already know stays in your hand, so you can give it to a friend. Picking a locked skill in the Skill Wheel tells you it is not unlocked yet.
+
+**Servers:** install the addon on the server and on every client, next to God Wand. Each player learns skills separately.
+
+**Known issue:** with God Wand 1.10.5 or older, a harmless "Block Dominion: Not unlocked yet" message can show when you join a world. The next God Wand update removes it.
+
 <details>
 <summary><b>Spoiler: where every skill card comes from</b></summary>
 
@@ -63,7 +69,8 @@ Duplicate cards are normal. Trade them with friends.
 
 - **Chest loot:** Global Loot Modifiers in `data/godwand_progression/loot_modifiers/` (type `godwand_progression:add_card`). It works with any loot table id, so it covers modded structures and Lootr.
 - **Boss drops:** `data/<namespace>/godwand_boss_drops/*.json`. Each file maps an entity id or entity tag to cards and chances. Example: make a modded boss drop Purple.
-- **Starting skills:** set in the server config.
-- **Admin commands:** `/godwand_progress unlock|lock|reset <player> <skill>`.
+- **Starting skills:** `startingSkills` in `world/serverconfig/godwand_progression-server.toml` (default `spatial_path`, `stone_cannon`).
+- **Admin commands** (op level 2): `/godwand_progress unlock|lock <players> <skill>`, `/godwand_progress reset <players>`, `/godwand_progress list <players>`.
+- **Skill ids:** `spatial_path`, `stone_cannon`, `singularity`, `earth_drill`, `supernova`, `fuga`, `silent_gate`, `block_dominion`, `sword_rain`, `atomic`, `purple`, `ice_domain`, `crimson_shrine`.
 
 </details>
