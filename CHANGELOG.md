@@ -1,3 +1,11 @@
+## 1.0.1
+
+- Fixed: Skill Cards showed as a missing texture on Minecraft 1.21.11, 26.1.2 and 26.3.
+- Lower chances: Supernova in Bastion Treasure 35% to 20%, Block Dominion in Stronghold Library 20% to 10%, Sword Rain in Pillager Outposts 12% to 5%.
+- Fabric: chest rules can now be changed or added in `config/godwand_progression/loot_modifiers/`.
+- Mob and boss drops: `"requires_advancement": ""` lets any player get the card.
+- The mod page has a full guide for modpack makers.
+
 ## 1.0.0
 
 - First release. Players start the God Wand with Spatial Path and Stone Cannon. Every other skill is learned from a Skill Card.

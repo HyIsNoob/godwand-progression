@@ -36,13 +36,13 @@ The God Wand no longer comes with every skill. You start with two and earn the r
 | --- | --- | --- |
 | Fuga | Nether Fortress | 8% |
 | Fuga | Bastion (other chests) | 4% |
-| Supernova | Bastion Treasure | 35% |
+| Supernova | Bastion Treasure | 20% |
 | Supernova | Ruined Portal | 2% |
 | Silent Gate | End City | 8% |
-| Block Dominion | Stronghold Library | 20% |
+| Block Dominion | Stronghold Library | 10% |
 | Block Dominion | Ancient City | 2% |
 | Sword Rain | Woodland Mansion | 10% |
-| Sword Rain | Pillager Outpost | 12% |
+| Sword Rain | Pillager Outpost | 5% |
 
 **Any other chest**, including chests from other mods' structures:
 - 1% chance of a random Rare card.
@@ -61,9 +61,40 @@ Duplicate cards are normal. Trade them with friends.
 
 ## For modpack makers
 
-- **Chest loot:** Global Loot Modifiers in `data/godwand_progression/loot_modifiers/` (type `godwand_progression:add_card`). It works with any loot table id, so it covers modded structures and Lootr.
-- **Boss drops:** `data/<namespace>/godwand_boss_drops/*.json`. Each file maps an entity id or entity tag to cards and chances. Example: make a modded boss drop Purple.
-- **Starting skills:** `startingSkills` in `world/serverconfig/godwand_progression-server.toml` (default `spatial_path`, `stone_cannon`).
-- **Admin commands** (op level 2): `/godwand_progress unlock|lock <players> <skill>`, `/godwand_progress reset <players>`, `/godwand_progress list <players>`.
-- **Skill ids:** `spatial_path`, `stone_cannon`, `singularity`, `earth_drill`, `supernova`, `fuga`, `silent_gate`, `block_dominion`, `sword_rain`, `atomic`, `purple`, `ice_domain`, `crimson_shrine`.
+Every drop can be changed: which chests and mobs give cards, which cards, and how often.
 
+**Chest rules.** One JSON file per rule. The built-in files are in the jar under `data/godwand_progression/loot_modifiers/`:
+`any_chest_rare`, `any_chest_epic`, `singularity_dungeon`, `singularity_desert_pyramid`, `singularity_jungle_temple`, `earth_drill_mineshaft`, `earth_drill_trial_chambers`, `fuga_fortress`, `fuga_bastion`, `supernova_bastion_treasure`, `supernova_ruined_portal`, `silent_gate_end_city`, `block_dominion_stronghold`, `block_dominion_ancient_city`, `sword_rain_mansion`, `sword_rain_outpost`.
+
+```json
+{ "type": "godwand_progression:add_card", "conditions": [],
+  "tables": ["*:chests/*"], "exclude": ["*:chests/village/*"], "chance": 0.01, "cards": ["singularity", "earth_drill"] }
+```
+
+- `tables` and `exclude` take loot table ids, with `*` as a wildcard, so modded structures work too (`mymod:chests/tower_*`).
+- `chance` is per chest, from 0 to 1. When it hits, one card from `cards` is picked at random. Any card works, from any tier.
+- **Change or turn off a rule:** add a file with the same name. Set `"chance": 0` to turn it off.
+- **Add a rule:** add a file with a new name.
+- **Where the files go:**
+  - Forge and NeoForge: in a datapack, at `data/godwand_progression/loot_modifiers/<name>.json`. On Forge 1.20.1 and NeoForge 1.21.1, list a new rule in `data/forge/loot_modifiers/global_loot_modifiers.json` (Forge) or `data/neoforge/loot_modifiers/global_loot_modifiers.json` (NeoForge), with `"replace": false`. NeoForge 1.21.11 and 26.x load every file in the folder.
+  - Fabric: in `config/godwand_progression/loot_modifiers/<name>.json`, read when the game starts. Fabric cannot change chest loot from a datapack.
+
+**Mob and boss drops.** A datapack file at `data/<namespace>/godwand_boss_drops/<name>.json`. This works on every loader, Fabric included.
+
+```json
+{ "entities": ["minecraft:wither", "#mypack:bosses", "minecraft:zombie"], "chance": 0.6,
+  "cards": ["atomic", "crimson_shrine"], "requires_advancement": "godwand:root" }
+```
+
+- `entities` takes entity ids or `#tags`. Any mob works, not only bosses.
+- `cards` can be any card, of any tier. One of them is picked at random.
+- `chance` is per kill. The card goes straight to the player who got the kill.
+- `requires_advancement`: the killer must have this advancement. The default is `godwand:root` (owns a God Wand). Use `""` to let anyone get the card.
+- Several files can name the same mob. Each one rolls on its own.
+- To change or turn off a built-in drop, add a file with the same path: `data/godwand_progression/godwand_boss_drops/wither.json`, `ender_dragon.json`, `warden.json` or `elder_guardian.json`. Set `"chance": 0` to turn it off.
+
+**Starting skills:** `startingSkills` in `world/serverconfig/godwand_progression-server.toml` (Forge, NeoForge) or `config/godwand_progression.properties` (Fabric). Default: `spatial_path`, `stone_cannon`.
+
+**Admin commands** (op level 2): `/godwand_progress unlock|lock <players> <skill>`, `/godwand_progress reset <players>`, `/godwand_progress list <players>`.
+
+**Skill ids:** `spatial_path`, `stone_cannon`, `singularity`, `earth_drill`, `supernova`, `fuga`, `silent_gate`, `block_dominion`, `sword_rain`, `atomic`, `purple`, `ice_domain`, `crimson_shrine`.

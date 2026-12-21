@@ -39,8 +39,9 @@ public class BossDrops extends SimpleJsonResourceReloadListener {
         files.forEach((id, json) -> {
             try {
                 JsonObject o = GsonHelper.convertToJsonObject(json, id.toString());
+                String advancement = GsonHelper.getAsString(o, "requires_advancement", "godwand:root");  // "" = anyone
                 next.add(new Drop(strings(o, "entities"), GsonHelper.getAsFloat(o, "chance"), strings(o, "cards"),
-                        ResourceLocation.tryParse(GsonHelper.getAsString(o, "requires_advancement", "godwand:root"))));
+                        advancement.isBlank() ? null : ResourceLocation.tryParse(advancement)));
             } catch (RuntimeException e) {
                 Progression.LOG.error("Skipping boss drop file {}: {}", id, e.getMessage());
             }

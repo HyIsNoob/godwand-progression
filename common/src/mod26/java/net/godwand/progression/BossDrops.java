@@ -35,7 +35,11 @@ public class BossDrops extends SimpleJsonResourceReloadListener<BossDrops.Drop> 
                 Codec.STRING.optionalFieldOf("requires_advancement").forGetter(Drop::requiresAdvancement)
         ).apply(i, Drop::new));
 
-        Identifier advancement() { return Identifier.tryParse(requiresAdvancement.orElse("godwand:root")); }
+        /** null when the file sets "requires_advancement": "" (anyone can get the card). */
+        Identifier advancement() {
+            String id = requiresAdvancement.orElse("godwand:root");
+            return id.isBlank() ? null : Identifier.tryParse(id);
+        }
     }
 
     private static volatile List<Drop> drops = List.of();

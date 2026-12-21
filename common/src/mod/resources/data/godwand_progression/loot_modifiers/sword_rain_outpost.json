@@ -4,7 +4,7 @@
   "tables": [
     "minecraft:chests/pillager_outpost"
   ],
-  "chance": 0.12,
+  "chance": 0.05,
   "cards": [
     "sword_rain"
   ]

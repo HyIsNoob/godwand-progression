@@ -3,6 +3,7 @@ package net.godwand.progression;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.mojang.serialization.JsonOps;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
@@ -18,28 +19,51 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Properties;
 
 /** Fabric has no global loot modifiers: the same rule files become an extra pool on each matching table. */
 final class FabricShared {
     private FabricShared() {}
 
-    /** The bundled rule files, read once. shortcut: datapacks cannot change chest rules on Fabric; read them from the resource manager if packs ask for it. */
-    static final List<CardRule> RULES = load();
+    /**
+     * The bundled rule files, read once at startup. A file of the same name in config/godwand_progression/loot_modifiers/
+     * replaces one; any other .json file there adds a rule. shortcut: datapacks cannot change chest rules on Fabric,
+     * because loot tables are built before data reload listeners run; this config folder stands in for them.
+     */
+    static final List<CardRule> RULES = load(FabricLoader.getInstance().getConfigDir().resolve("godwand_progression/loot_modifiers"));
 
-    private static List<CardRule> load() {
-        List<CardRule> out = new ArrayList<>();
+    private static List<CardRule> load(Path overrides) {
+        Map<String, JsonObject> rules = new LinkedHashMap<>();
         try {
             JsonObject list = read("/data/neoforge/loot_modifiers/global_loot_modifiers.json");
             for (var entry : list.getAsJsonArray("entries")) {
                 String path = entry.getAsString().substring(entry.getAsString().indexOf(':') + 1);
-                JsonObject rule = read("/data/godwand_progression/loot_modifiers/" + path + ".json");
-                out.add(CardRule.FIELDS.codec().parse(JsonOps.INSTANCE, rule).result().orElseThrow(() -> new IllegalStateException("bad rule " + path)));
+                rules.put(path, read("/data/godwand_progression/loot_modifiers/" + path + ".json"));
             }
         } catch (IOException | RuntimeException e) {
-            Progression.LOG.error("Could not read the chest card rules; chests will not drop cards", e);
+            Progression.LOG.error("Could not read the built-in chest card rules", e);
         }
+        int custom = 0;
+        if (Files.isDirectory(overrides)) try (var files = Files.list(overrides)) {
+            for (Path f : files.filter(p -> p.getFileName().toString().endsWith(".json")).sorted().toList()) {
+                String name = f.getFileName().toString();
+                try (Reader r = Files.newBufferedReader(f, StandardCharsets.UTF_8)) {
+                    rules.put(name.substring(0, name.length() - 5), JsonParser.parseReader(r).getAsJsonObject());
+                    custom++;
+                } catch (IOException | RuntimeException e) {
+                    Progression.LOG.error("Could not read {}; it is ignored", f, e);
+                }
+            }
+        } catch (IOException e) {
+            Progression.LOG.error("Could not list {}", overrides, e);
+        }
+        List<CardRule> out = new ArrayList<>();
+        rules.forEach((name, json) -> CardRule.FIELDS.codec().parse(JsonOps.INSTANCE, json).resultOrPartial(
+                error -> Progression.LOG.error("Chest card rule {} is invalid and is skipped: {}", name, error)).ifPresent(out::add));
+        Progression.LOG.info("Loaded {} chest card rules ({} files from {})", out.size(), custom, overrides);
         return List.copyOf(out);
     }
 

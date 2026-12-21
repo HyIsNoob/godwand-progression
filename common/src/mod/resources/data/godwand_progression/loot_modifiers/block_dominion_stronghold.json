@@ -4,7 +4,7 @@
   "tables": [
     "minecraft:chests/stronghold_library"
   ],
-  "chance": 0.2,
+  "chance": 0.1,
   "cards": [
     "block_dominion"
   ]
