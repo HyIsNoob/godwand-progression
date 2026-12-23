@@ -27,6 +27,8 @@ public final class Progression {
     public static final Map<String, Supplier<Item>> CARDS = new LinkedHashMap<>();
     /** Starting skills from the server config. */
     public static Supplier<List<? extends String>> startingSkills = () -> Skills.DEFAULT_START;
+    /** Server config: a card in the inventory casts its skill once (see {@link Scrolls}). */
+    public static java.util.function.BooleanSupplier scrollCasts = () -> false;
     /** Loader-specific advancement lookup (the API differs between 1.20.1 and 1.21.1). */
     public static BiPredicate<ServerPlayer, ResourceLocation> hasAdvancement = (p, id) -> false;
 
@@ -84,7 +86,8 @@ public final class Progression {
     }
 
     public static Component skillName(Skills.Skill skill) {
-        return Component.translatable("skill.godwand." + skill.mode());
+        // God Wand owns these names; an older one has none for a newer skill, so show the id instead of a raw key
+        return Component.translatableWithFallback("skill.godwand." + skill.mode(), skill.id().replace('_', ' '));
     }
 
     public static ChatFormatting color(Skills.Tier tier) {

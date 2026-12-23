@@ -3,6 +3,7 @@
   "message.godwand_progression.learned": "你学会了%s！",
   "message.godwand_progression.known": "你已经学会了%s",
   "message.godwand_progression.boss_drop": "%s掉落了%s！",
+  "message.godwand_progression.scroll_used": "已消耗一张%s技能卡",
   "tooltip.godwand_progression.tier.start": "初始技能",
   "tooltip.godwand_progression.tier.rare": "稀有",
   "tooltip.godwand_progression.tier.epic": "史诗",

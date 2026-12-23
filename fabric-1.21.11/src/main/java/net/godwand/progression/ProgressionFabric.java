@@ -25,8 +25,11 @@ public final class ProgressionFabric implements ModInitializer {
     public void onInitialize() {
         for (Skills.Skill skill : Skills.ALL)
             { var key = ResourceKey.create(Registries.ITEM, Progression.id("card_" + skill.id())); FabricShared.putCard(skill.id(), Registry.register(BuiltInRegistries.ITEM, key, new SkillCardItem(skill, new Item.Properties().setId(key)))); }
-        List<String> start = FabricShared.startingSkills(FabricLoader.getInstance().getConfigDir());
+        var config = FabricShared.config(FabricLoader.getInstance().getConfigDir());
+        List<String> start = FabricShared.startingSkills(config);
+        boolean scroll = FabricShared.scrollCasts(config);
         Progression.startingSkills = () -> start;
+        Progression.scrollCasts = () -> scroll;
         Progression.hasAdvancement = (player, id) -> {
             AdvancementHolder advancement = player.level().getServer().getAdvancements().get(id);
             return advancement != null && player.getAdvancements().getOrStartProgress(advancement).isDone();

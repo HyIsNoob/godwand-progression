@@ -1,3 +1,8 @@
+## 1.1.0
+
+- New Skill Card: Enuma Elish. It needs God Wand 1.11.0 and is found in End City chests (5%).
+- New server option `scrollCasts` (off by default). When it is on, you can cast a skill you have not learned if you carry its card. Each use spends one card. Right-clicking a card still teaches the skill for good.
+
 ## 1.0.1
 
 - Fixed: Skill Cards showed as a missing texture on Minecraft 1.21.11, 26.1.2 and 26.3.

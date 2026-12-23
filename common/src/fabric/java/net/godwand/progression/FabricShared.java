@@ -84,22 +84,31 @@ final class FabricShared {
         return pool;
     }
 
-    /** config/godwand_progression.properties: startingSkills=spatial_path,stone_cannon */
-    static List<String> startingSkills(Path configDir) {
+    /** config/godwand_progression.properties; keys missing from an older file are written back with their defaults. */
+    static Properties config(Path configDir) {
         Path file = configDir.resolve("godwand_progression.properties");
         Properties p = new Properties();
         try {
             if (Files.exists(file)) try (Reader r = Files.newBufferedReader(file)) { p.load(r); }
-            else try (Writer w = Files.newBufferedWriter(file)) {
-                p.setProperty("startingSkills", String.join(",", Skills.DEFAULT_START));
-                p.store(w, "Skills every player has without a card. Skill ids: " + Skills.ALL.stream().map(Skills.Skill::id).toList());
+            int before = p.size();
+            p.putIfAbsent("startingSkills", String.join(",", Skills.DEFAULT_START));
+            p.putIfAbsent("scrollCasts", "false");
+            if (p.size() != before) try (Writer w = Files.newBufferedWriter(file)) {
+                p.store(w, "startingSkills: skills every player has without a card. Skill ids: " + Skills.ALL.stream().map(Skills.Skill::id).toList()
+                        + "\nscrollCasts: true lets a player cast a skill they have not learned once per card in their inventory");
             }
         } catch (IOException e) {
-            Progression.LOG.error("Could not read {}; using the default starting skills", file, e);
+            Progression.LOG.error("Could not read {}; using the defaults", file, e);
         }
-        String raw = p.getProperty("startingSkills", String.join(",", Skills.DEFAULT_START));
+        return p;
+    }
+
+    static List<String> startingSkills(Properties config) {
+        String raw = config.getProperty("startingSkills", String.join(",", Skills.DEFAULT_START));
         return Arrays.stream(raw.split(",")).map(String::trim).filter(Skills::isId).toList();
     }
+
+    static boolean scrollCasts(Properties config) { return Boolean.parseBoolean(config.getProperty("scrollCasts", "false").trim()); }
 
     static void putCard(String id, Item item) { Progression.CARDS.put(id, () -> item); }
 }

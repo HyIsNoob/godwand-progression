@@ -31,6 +31,9 @@ public final class ProgressionNeoForge {
     private static final ModConfigSpec.ConfigValue<List<? extends String>> START = BUILDER
             .comment("Skills every player has without a card. Skill ids: " + Skills.ALL.stream().map(Skills.Skill::id).toList())
             .defineListAllowEmpty("startingSkills", () -> Skills.DEFAULT_START, () -> "stone_cannon", Skills::isId);
+    private static final ModConfigSpec.BooleanValue SCROLL = BUILDER
+            .comment("true: a player who has not learned a skill can still cast it once per card in their inventory (the card is spent on the cast)")
+            .define("scrollCasts", false);
     private static final ModConfigSpec SPEC = BUILDER.build();
 
     static {
@@ -47,6 +50,7 @@ public final class ProgressionNeoForge {
         });
         container.registerConfig(ModConfig.Type.SYNCED, SPEC);
         Progression.startingSkills = START::get;
+        Progression.scrollCasts = SCROLL::get;
         Progression.hasAdvancement = (player, id) -> {
             AdvancementHolder advancement = player.level().getServer().getAdvancements().get(id);
             return advancement != null && player.getAdvancements().getOrStartProgress(advancement).isDone();

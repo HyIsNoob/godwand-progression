@@ -25,7 +25,8 @@ public final class Skills {
             new Skill("atomic", 5, Tier.LEGENDARY),
             new Skill("purple", 8, Tier.LEGENDARY),
             new Skill("ice_domain", 11, Tier.LEGENDARY),
-            new Skill("crimson_shrine", 12, Tier.LEGENDARY));
+            new Skill("crimson_shrine", 12, Tier.LEGENDARY),
+            new Skill("enuma_elish", 13, Tier.LEGENDARY));
 
     public static final List<String> DEFAULT_START = List.of("spatial_path", "stone_cannon");
 

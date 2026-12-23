@@ -32,6 +32,9 @@ public final class ProgressionForge {
     private static final ForgeConfigSpec.ConfigValue<List<? extends String>> START = BUILDER
             .comment("Skills every player has without a card. Skill ids: " + Skills.ALL.stream().map(Skills.Skill::id).toList())
             .defineListAllowEmpty(List.of("startingSkills"), () -> Skills.DEFAULT_START, Skills::isId);
+    private static final ForgeConfigSpec.BooleanValue SCROLL = BUILDER
+            .comment("true: a player who has not learned a skill can still cast it once per card in their inventory (the card is spent on the cast)")
+            .define("scrollCasts", false);
     private static final ForgeConfigSpec SPEC = BUILDER.build();
 
     static {
@@ -49,6 +52,7 @@ public final class ProgressionForge {
         });
         ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, SPEC, "godwand_progression-server.toml");
         Progression.startingSkills = START::get;
+        Progression.scrollCasts = SCROLL::get;
         Progression.store = new PersistentStore();
         Progression.hasAdvancement = (player, id) -> {
             Advancement advancement = player.server.getAdvancements().getAdvancement(id);

@@ -4,7 +4,7 @@ from pathlib import Path
 sys.path.insert(0, 'D:/fileluu/Tools/GodWand/repo/tools')
 import release as R
 PROJECT = '1888334'
-VERSION = '1.0.1'
+VERSION = '1.1.0'
 REL = Path(f'D:/fileluu/Tools/GodWand/releases/progression-{VERSION}')
 _, token = R.settings()
 text = (REL / 'CHANGELOG.md').read_text(encoding='utf-8')

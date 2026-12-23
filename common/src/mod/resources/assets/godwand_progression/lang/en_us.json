@@ -3,6 +3,7 @@
   "message.godwand_progression.learned": "You learned %s!",
   "message.godwand_progression.known": "You already know %s",
   "message.godwand_progression.boss_drop": "%s dropped %s!",
+  "message.godwand_progression.scroll_used": "Used a %s card",
   "tooltip.godwand_progression.tier.start": "Starting skill",
   "tooltip.godwand_progression.tier.rare": "Rare",
   "tooltip.godwand_progression.tier.epic": "Epic",

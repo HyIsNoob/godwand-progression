@@ -3,6 +3,7 @@
   "message.godwand_progression.learned": "Bạn đã học %s!",
   "message.godwand_progression.known": "Bạn đã biết %s rồi",
   "message.godwand_progression.boss_drop": "%s đã rơi %s!",
+  "message.godwand_progression.scroll_used": "Đã dùng một thẻ %s",
   "tooltip.godwand_progression.tier.start": "Chiêu khởi đầu",
   "tooltip.godwand_progression.tier.rare": "Hiếm",
   "tooltip.godwand_progression.tier.epic": "Sử thi",

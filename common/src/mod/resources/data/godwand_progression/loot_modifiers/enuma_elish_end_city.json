@@ -1,0 +1,11 @@
+{
+  "type": "godwand_progression:add_card",
+  "conditions": [],
+  "tables": [
+    "minecraft:chests/end_city_treasure"
+  ],
+  "chance": 0.05,
+  "cards": [
+    "enuma_elish"
+  ]
+}
