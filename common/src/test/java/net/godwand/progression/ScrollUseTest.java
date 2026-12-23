@@ -37,6 +37,17 @@ class ScrollUseTest {
     }
 
     @Test
+    void fugaAndAtomicStayOpenUntilGodWandCanNoLongerCancelThem() {
+        ScrollUse use = new ScrollUse();
+        assertTrue(use.cast("fuga", 0));
+        assertTrue(use.active("fuga", 45 + 14 + 305, DOWN));
+        assertTrue(use.cast("fuga", 1 + 14 + 305 + 200)); // shortest shot, then a full charge: pays again
+        assertTrue(use.cast("atomic", 0));
+        assertTrue(use.active("atomic", 29 + 8, DOWN));
+        assertTrue(use.cast("atomic", 380));
+    }
+
+    @Test
     void domainKeepsTheUseOpenUntilItFalls() {
         ScrollUse use = new ScrollUse();
         assertTrue(use.cast("ice_domain", 0));
