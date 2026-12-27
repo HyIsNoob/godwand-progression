@@ -52,8 +52,8 @@ class ScrollUseTest {
         ScrollUse use = new ScrollUse();
         assertTrue(use.cast("ki", 0));
         assertFalse(use.cast("ki", 100)); // the next move of the same use is free and restarts the window
-        assertTrue(use.active("ki", 100 + 164 + 400, DOWN));
-        assertFalse(use.active("ki", 100 + 581, DOWN));
+        assertTrue(use.active("ki", 100 + 164 + 400 + 42, DOWN));
+        assertFalse(use.active("ki", 100 + 621, DOWN));
     }
 
     @Test

@@ -1,3 +1,8 @@
+## 1.2.0
+
+- New Skill Card: Radiant Ki. It needs God Wand 1.12.0 and is found in Ancient City chests (3%).
+- With `scrollCasts` on, one Radiant Ki card covers a whole chain of Ki moves. The use ends 31 seconds after the last move.
+
 ## 1.1.0
 
 - New Skill Card: Enuma Elish. It needs God Wand 1.11.0 and is found in End City chests (5%).
