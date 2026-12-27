@@ -1,12 +1,12 @@
 # God Wand: Progression
 
-Requires **God Wand 1.10.0** or newer. The Enuma Elish card needs **God Wand 1.11.0**. Forge 1.20.1, NeoForge 1.21.1 / 1.21.11 / 26.1.2 / 26.3, and Fabric 1.20.1 / 1.21.1 / 1.21.11 / 26.1.2 / 26.3 (Fabric needs Fabric API).
+Requires **God Wand 1.10.0** or newer. The Enuma Elish card needs **God Wand 1.11.0**, the Radiant Ki card **God Wand 1.12.0**. Forge 1.20.1, NeoForge 1.21.1 / 1.21.11 / 26.1.2 / 26.3, and Fabric 1.20.1 / 1.21.1 / 1.21.11 / 26.1.2 / 26.3 (Fabric needs Fabric API).
 
 The God Wand no longer comes with every skill. You start with two and earn the rest as **Skill Cards**: loot them from structures and take them from bosses. Use a card to learn its skill for good. You keep it through death, on any wand.
 
 - **Common to find:** Rare cards in Overworld structures.
 - **Harder:** Epic cards in the Nether, the End and big structures.
-- **Legendary:** cards dropped by bosses once you own a God Wand, and the rare Enuma Elish card in End City chests.
+- **Legendary:** cards dropped by bosses once you own a God Wand, the rare Enuma Elish card in End City chests, and the rare Radiant Ki card in Ancient City chests.
 - Works with structures from other mods and with Lootr. Modpacks can make any modded boss drop any card.
 - Without this addon, the God Wand has every skill unlocked, as before.
 
@@ -62,6 +62,7 @@ The God Wand no longer comes with every skill. You start with two and earn the r
 | Skill | Where | Chance per chest |
 | --- | --- | --- |
 | Enuma Elish | End City | 5% (God Wand 1.11.0+) |
+| Radiant Ki | Ancient City | 3% (God Wand 1.12.0+) |
 
 Duplicate cards are normal. Trade them with friends.
 
@@ -70,7 +71,7 @@ Duplicate cards are normal. Trade them with friends.
 Every drop can be changed: which chests and mobs give cards, which cards, and how often.
 
 **Chest rules.** One JSON file per rule. The built-in files are in the jar under `data/godwand_progression/loot_modifiers/`:
-`any_chest_rare`, `any_chest_epic`, `singularity_dungeon`, `singularity_desert_pyramid`, `singularity_jungle_temple`, `earth_drill_mineshaft`, `earth_drill_trial_chambers`, `fuga_fortress`, `fuga_bastion`, `supernova_bastion_treasure`, `supernova_ruined_portal`, `silent_gate_end_city`, `enuma_elish_end_city`, `block_dominion_stronghold`, `block_dominion_ancient_city`, `sword_rain_mansion`, `sword_rain_outpost`.
+`any_chest_rare`, `any_chest_epic`, `singularity_dungeon`, `singularity_desert_pyramid`, `singularity_jungle_temple`, `earth_drill_mineshaft`, `earth_drill_trial_chambers`, `fuga_fortress`, `fuga_bastion`, `supernova_bastion_treasure`, `supernova_ruined_portal`, `silent_gate_end_city`, `enuma_elish_end_city`, `ki_ancient_city`, `block_dominion_stronghold`, `block_dominion_ancient_city`, `sword_rain_mansion`, `sword_rain_outpost`.
 
 ```json
 { "type": "godwand_progression:add_card", "conditions": [],
@@ -105,4 +106,4 @@ Every drop can be changed: which chests and mobs give cards, which cards, and ho
 
 **Admin commands** (op level 2): `/godwand_progress unlock|lock <players> <skill>`, `/godwand_progress reset <players>`, `/godwand_progress list <players>`.
 
-**Skill ids:** `spatial_path`, `stone_cannon`, `singularity`, `earth_drill`, `supernova`, `fuga`, `silent_gate`, `block_dominion`, `sword_rain`, `atomic`, `purple`, `ice_domain`, `crimson_shrine`, `enuma_elish`.
+**Skill ids:** `spatial_path`, `stone_cannon`, `singularity`, `earth_drill`, `supernova`, `fuga`, `silent_gate`, `block_dominion`, `sword_rain`, `atomic`, `purple`, `ice_domain`, `crimson_shrine`, `enuma_elish`, `ki`.

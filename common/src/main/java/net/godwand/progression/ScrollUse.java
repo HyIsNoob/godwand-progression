@@ -12,8 +12,10 @@ import java.util.function.BooleanSupplier;
  */
 public final class ScrollUse {
     /** Skills whose one use is a series of casts; each cast keeps the use open. */
-    static final Set<String> SESSION = Set.of("block_dominion", "purple", "spatial_path", "ice_domain", "crimson_shrine");
+    static final Set<String> SESSION = Set.of("block_dominion", "purple", "spatial_path", "ice_domain", "crimson_shrine", "ki");
     static final long SESSION_HOLD = 200, SHOT_HOLD = 20;
+    /** World Sphere casts when it starts to gather; God Wand takes the throw click up to 564 ticks later, only while the gate is open. */
+    static final long KI_HOLD = 580;
     /**
      * God Wand cancels these shots if the gate closes after the cast: Ea until it ends (about 260 ticks), Fuga until its
      * blast ends (45 flight + 14 + 305), Atomic until it detonates (up to 37). Each hold is shorter than the shot plus the
@@ -21,7 +23,10 @@ public final class ScrollUse {
      */
     static final Map<String, Long> LONG_SHOT = Map.of("enuma_elish", 360L, "fuga", 380L, "atomic", 60L);
 
-    private static long hold(String skill) { return SESSION.contains(skill) ? SESSION_HOLD : LONG_SHOT.getOrDefault(skill, SHOT_HOLD); }
+    private static long hold(String skill) {
+        if (skill.equals("ki")) return KI_HOLD;
+        return SESSION.contains(skill) ? SESSION_HOLD : LONG_SHOT.getOrDefault(skill, SHOT_HOLD);
+    }
 
     private final Map<String, Long> until = new HashMap<>();
 

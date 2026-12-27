@@ -1,6 +1,6 @@
 # God Wand: Progression
 
-An optional addon for God Wand 1.10.0+ (Enuma Elish needs 1.11.0). Forge 1.20.1, NeoForge 1.21.1 / 1.21.11 / 26.1.2 / 26.3 and Fabric 1.20.1 / 1.21.1 / 1.21.11 / 26.1.2 / 26.3. With it installed, players start with a few skills and learn the rest from Skill Cards found in chests and dropped by bosses. God Wand itself does not depend on this addon.
+An optional addon for God Wand 1.10.0+ (Enuma Elish needs 1.11.0, Radiant Ki needs 1.12.0). Forge 1.20.1, NeoForge 1.21.1 / 1.21.11 / 26.1.2 / 26.3 and Fabric 1.20.1 / 1.21.1 / 1.21.11 / 26.1.2 / 26.3. With it installed, players start with a few skills and learn the rest from Skill Cards found in chests and dropped by bosses. God Wand itself does not depend on this addon.
 
 ## How it works
 
@@ -18,7 +18,7 @@ An optional addon for God Wand 1.10.0+ (Enuma Elish needs 1.11.0). Forge 1.20.1,
   { "entities": ["minecraft:wither", "#mypack:bosses"], "chance": 0.6, "cards": ["atomic"], "requires_advancement": "godwand:root" }
   ```
   The card goes straight to the player who got the kill. `requires_advancement` defaults to `godwand:root`; `""` means no requirement. Any mob works, not only bosses.
-- Skill ids: `spatial_path`, `stone_cannon`, `singularity`, `earth_drill`, `supernova`, `fuga`, `silent_gate`, `block_dominion`, `sword_rain`, `atomic`, `purple`, `ice_domain`, `crimson_shrine`, `enuma_elish`.
+- Skill ids: `spatial_path`, `stone_cannon`, `singularity`, `earth_drill`, `supernova`, `fuga`, `silent_gate`, `block_dominion`, `sword_rain`, `atomic`, `purple`, `ice_domain`, `crimson_shrine`, `enuma_elish`, `ki`.
 
 ## Build
 
